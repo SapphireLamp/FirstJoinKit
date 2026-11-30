@@ -8,6 +8,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Random;
@@ -15,14 +16,13 @@ import java.util.Set;
 import java.util.logging.Level;
 
 
-import org.apache.commons.lang.math.NumberUtils;
 import org.bukkit.ChatColor;
 import org.bukkit.Color;
 import org.bukkit.FireworkEffect;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
-import org.bukkit.entity.EntityType;
+import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.Firework;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerJoinEvent;
@@ -62,7 +62,7 @@ public class Utilities {
             } else {
                 int amount = 1;
                 if (item.length > 1) {
-                    if (item[1] != null && NumberUtils.isDigits(item[1])) {
+                    if (item[1] != null && !item[1].isEmpty() && item[1].chars().allMatch(Character::isDigit)) {
                         amount = Integer.parseInt(item[1]);
                     } else {
                         amount = -1;
@@ -130,7 +130,7 @@ public class Utilities {
 
     public static void launchRandomFirework(Location location) {
         Random random = new Random();
-        Firework fw = (Firework) location.getWorld().spawnEntity(location, EntityType.FIREWORK);
+        Firework fw = location.getWorld().spawn(location, Firework.class);
         FireworkMeta meta = fw.getFireworkMeta();
 
         meta.setPower(1 + random.nextInt(4));
@@ -181,9 +181,8 @@ public class Utilities {
     }
 
     public static void copyDefaultFiles() {
-        FirstJoinPlus.getInstance().getConfig().options().header("FirstJoinPlus Version " + FirstJoinPlus.getInstance().getDescription().getVersion() + " Configuration -- Configuration Help: http://dev.bukkit.org/bukkit-plugins/firstjoinplus/ #");
+        FirstJoinPlus.getInstance().getConfig().options().setHeader(Collections.singletonList("FirstJoinPlus Version " + FirstJoinPlus.getInstance().getDescription().getVersion() + " Configuration -- Configuration Help: http://dev.bukkit.org/bukkit-plugins/firstjoinplus/ #"));
         FirstJoinPlus.getInstance().getConfig().options().copyDefaults(true);
-        FirstJoinPlus.getInstance().getConfig().options().copyHeader(true);
         FirstJoinPlus.getInstance().saveConfig();
 
         String[] files = new String[] { };
@@ -233,7 +232,7 @@ public class Utilities {
         player.getInventory().setChestplate(null);
         player.getInventory().setLeggings(null);
         player.getInventory().setBoots(null);
-        player.setHealth(player.getMaxHealth());
+        player.setHealth(player.getAttribute(Attribute.MAX_HEALTH).getValue());
         player.setAllowFlight(false);
         player.setFlying(false);
         player.setExhaustion(0);

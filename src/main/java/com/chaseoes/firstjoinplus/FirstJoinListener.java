@@ -2,9 +2,12 @@ package com.chaseoes.firstjoinplus;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 
 import org.bukkit.Effect;
+import org.bukkit.NamespacedKey;
+import org.bukkit.Registry;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -56,7 +59,11 @@ public class FirstJoinListener implements Listener {
                 if (FirstJoinPlus.getInstance().getConfig().getBoolean("on-first-join.fun-stuff.play-sound.enabled")) {
                     for (Player p : FirstJoinPlus.getInstance().getServer().getOnlinePlayers()) {
                         if (p.hasPermission(FirstJoinPlus.getInstance().getConfig().getString("on-first-join.fun-stuff.play-sound.listen-permission"))) {
-                            Sound s = Sound.valueOf(FirstJoinPlus.getInstance().getConfig().getString("on-first-join.fun-stuff.play-sound.sound-name").toUpperCase());
+                            String soundName = FirstJoinPlus.getInstance().getConfig().getString("on-first-join.fun-stuff.play-sound.sound-name");
+                            NamespacedKey soundKey = soundName.contains(":")
+                                    ? NamespacedKey.fromString(soundName.toLowerCase(Locale.ROOT))
+                                    : NamespacedKey.minecraft(soundName.toLowerCase(Locale.ROOT).replace('_', '.'));
+                            Sound s = Registry.SOUNDS.getOrThrow(soundKey);
                             p.playSound(p.getLocation(), s, 1, 1);
                         }
                     }
@@ -90,7 +97,8 @@ public class FirstJoinListener implements Listener {
                     List<PotionEffect> effects = new ArrayList<PotionEffect>();
                     for (String s : FirstJoinPlus.getInstance().getConfig().getStringList("on-first-join.apply-potion-effects.effects")) {
                         String[] effect = s.split("\\:");
-                        effects.add(new PotionEffect(PotionEffectType.getByName(effect[0].toUpperCase()), Integer.parseInt(effect[2]) * 20, (Integer.parseInt(effect[1])) - 1));
+                        PotionEffectType effectType = Registry.EFFECT.getOrThrow(NamespacedKey.minecraft(effect[0].toLowerCase(Locale.ROOT)));
+                        effects.add(new PotionEffect(effectType, Integer.parseInt(effect[2]) * 20, (Integer.parseInt(effect[1])) - 1));
                     }
                     player.addPotionEffects(effects);
                 }
