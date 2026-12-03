@@ -1,4 +1,4 @@
-# FirstJoinPlus Configuration -- Configuration Help: http://dev.bukkit.org/bukkit-plugins/firstjoinplus/ #
+# FirstJoinKit Configuration -- Configuration Help: https://github.com/SapphireLamp/FirstJoinKit/ #
 settings:
   allow-automatic-updating: true
   every-join-is-first-join: false
@@ -11,7 +11,7 @@ on-first-join:
     play-sound:
       enabled: true
       sound-name: entity_player_levelup
-      listen-permission: firstjoinplus.notify
+      listen-permission: firstjoinkit.notify
     smoke-effect:
       enabled: true
     launch-firework:
@@ -53,8 +53,8 @@ on-first-join:
   send-messages:
     enabled: false
     messages:
-    - '&2Welcome to our server, %player_name! Customize this message in the FirstJoinPlus configuration.'
-    - '&6http://dev.bukkit.org/server-mods/firstjoinplus/'
+    - '&2Welcome to our server, %player_name! Customize this message in the FirstJoinKit configuration.'
+    - '&6https://github.com/SapphireLamp/FirstJoinKit/'
   reset-state:
     enabled: false
   teleport:

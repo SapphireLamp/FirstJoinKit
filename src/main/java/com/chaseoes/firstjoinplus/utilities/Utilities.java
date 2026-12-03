@@ -50,7 +50,7 @@ public class Utilities {
     }
 
     public static List<ItemStack> getFirstJoinKit() {
-        List<ItemStack> kit = new ArrayList<ItemStack>();
+        List<ItemStack> kit = new ArrayList<>();
         for (String s : FirstJoinPlus.getInstance().getConfig().getStringList("on-first-join.first-join-kit.items")) {
             String[] item = s.split("\\:");
 
@@ -81,13 +81,12 @@ public class Utilities {
     }
 
     public static List<ItemStack> getWrittenBooks(Player viewingPlayer) {
-        List<ItemStack> books = new ArrayList<ItemStack>();
+        List<ItemStack> books = new ArrayList<>();
         for (String file : FirstJoinPlus.getInstance().getConfig().getStringList("on-first-join.give-written-books.book-files")) {
             ItemStack book = new ItemStack(Material.WRITTEN_BOOK);
             BookMeta bm = (BookMeta) book.getItemMeta();
             File f = new File(FirstJoinPlus.getInstance().getDataFolder() + "/" + file);
-            try {
-                BufferedReader br = new BufferedReader(new FileReader(f));
+            try (BufferedReader br = new BufferedReader(new FileReader(f))) {
                 StringBuilder sb = new StringBuilder();
                 String line = br.readLine();
                 int i = 0;
@@ -114,10 +113,8 @@ public class Utilities {
                     line = br.readLine();
                 }
 
-                br.close();
                 bm.addPage(sb.toString());
-            } catch (Exception e) {
-                e.printStackTrace();
+            } catch (IOException e) {
                 FirstJoinPlus.getInstance().getLogger().log(Level.WARNING, "Error encountered while trying to give a new player a written book! (File: " + file + ")");
                 FirstJoinPlus.getInstance().getLogger().log(Level.WARNING, "Please check that the file exists and is readable.");
             }
@@ -139,7 +136,7 @@ public class Utilities {
                 flicker(random.nextBoolean());
 
         builder.with(FireworkEffect.Type.values()[random.nextInt(FireworkEffect.Type.values().length)]);
-        Set<Color> colors = new HashSet<Color>();
+        Set<Color> colors = new HashSet<>();
         for (int i = 0; i < 3; i++) {
             colors.add(Color.fromRGB(random.nextInt(256), random.nextInt(256), random.nextInt(256)));
         }
@@ -150,7 +147,11 @@ public class Utilities {
     }
 
     public static Player getRandomPlayer() {
-        return (Player) FirstJoinPlus.getInstance().getServer().getOnlinePlayers().toArray()[new Random().nextInt(FirstJoinPlus.getInstance().getServer().getOnlinePlayers().size())]; 
+        List<Player> players = new ArrayList<>(FirstJoinPlus.getInstance().getServer().getOnlinePlayers());
+        if (players.isEmpty()) {
+            return null;
+        }
+        return players.get(new Random().nextInt(players.size()));
     }
 
     public static String replaceVariables(String string, Player player) {
@@ -158,8 +159,11 @@ public class Utilities {
         string = string.replace("%player_display_name", player.getDisplayName());
         string = string.replace("%player_uuid", player.getUniqueId().toString());
         string = string.replace("%total_players", getTotalPlayerCount() + "");
-        string = string.replace("%random_player", getRandomPlayer().getName());
-        string = string.replace("%random_player_display_name", getRandomPlayer().getDisplayName());
+        Player randomPlayer = getRandomPlayer();
+        if (randomPlayer != null) {
+            string = string.replace("%random_player", randomPlayer.getName());
+            string = string.replace("%random_player_display_name", randomPlayer.getDisplayName());
+        }
         string = string.replace("%new_line", "\n");
         return translateColors(string);
     }
@@ -181,7 +185,7 @@ public class Utilities {
     }
 
     public static void copyDefaultFiles() {
-        FirstJoinPlus.getInstance().getConfig().options().setHeader(Collections.singletonList("FirstJoinPlus Version " + FirstJoinPlus.getInstance().getDescription().getVersion() + " Configuration -- Configuration Help: http://dev.bukkit.org/bukkit-plugins/firstjoinplus/ #"));
+        FirstJoinPlus.getInstance().getConfig().options().setHeader(Collections.singletonList("FirstJoinKit Version " + FirstJoinPlus.getInstance().getDescription().getVersion() + " Configuration -- Configuration Help: http://dev.bukkit.org/bukkit-plugins/firstjoinplus/ #"));
         FirstJoinPlus.getInstance().getConfig().options().copyDefaults(true);
         FirstJoinPlus.getInstance().saveConfig();
 
@@ -209,19 +213,18 @@ public class Utilities {
                 outDir.mkdirs();
             }
 
-            try {
+            try (InputStream source = in) {
                 if (!outFile.exists()) {
-                    OutputStream out = new FileOutputStream(outFile);
-                    byte[] buf = new byte[1024];
-                    int len;
-                    while ((len = in.read(buf)) > 0) {
-                        out.write(buf, 0, len);
+                    try (OutputStream out = new FileOutputStream(outFile)) {
+                        byte[] buf = new byte[1024];
+                        int len;
+                        while ((len = source.read(buf)) > 0) {
+                            out.write(buf, 0, len);
+                        }
                     }
-                    out.close();
-                    in.close();
                 }
             } catch (IOException ex) {
-
+                FirstJoinPlus.getInstance().getLogger().log(Level.WARNING, "Could not copy default resource: " + resourcePath, ex);
             }
         }
     }

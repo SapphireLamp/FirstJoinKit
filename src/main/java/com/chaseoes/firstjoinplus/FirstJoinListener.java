@@ -58,7 +58,7 @@ public class FirstJoinListener implements Listener {
 
                 if (FirstJoinPlus.getInstance().getConfig().getBoolean("on-first-join.fun-stuff.play-sound.enabled")) {
                     for (Player p : FirstJoinPlus.getInstance().getServer().getOnlinePlayers()) {
-                        if (p.hasPermission(FirstJoinPlus.getInstance().getConfig().getString("on-first-join.fun-stuff.play-sound.listen-permission"))) {
+                        if (p != null &&p.hasPermission(FirstJoinPlus.getInstance().getConfig().getString("on-first-join.fun-stuff.play-sound.listen-permission"))) {
                             String soundName = FirstJoinPlus.getInstance().getConfig().getString("on-first-join.fun-stuff.play-sound.sound-name");
                             NamespacedKey soundKey = soundName.contains(":")
                                     ? NamespacedKey.fromString(soundName.toLowerCase(Locale.ROOT))
