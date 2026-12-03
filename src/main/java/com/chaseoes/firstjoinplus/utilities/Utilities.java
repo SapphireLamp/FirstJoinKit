@@ -2,11 +2,11 @@ package com.chaseoes.firstjoinplus.utilities;
 
 import java.io.BufferedReader;
 import java.io.File;
-import java.io.FileOutputStream;
 import java.io.FileReader;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.OutputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
@@ -200,28 +200,19 @@ public class Utilities {
             }
 
             resourcePath = resourcePath.replace('\\', '/');
-            InputStream in = FirstJoinPlus.getInstance().getResource(resourcePath);
-            if (in == null) {
-                return;
-            }
+            Path outFile = FirstJoinPlus.getInstance().getDataFolder().toPath().resolve(resourcePath);
 
-            File outFile = new File(FirstJoinPlus.getInstance().getDataFolder(), resourcePath);
-            int lastIndex = resourcePath.lastIndexOf('/');
-            File outDir = new File(FirstJoinPlus.getInstance().getDataFolder(), resourcePath.substring(0, lastIndex >= 0 ? lastIndex : 0));
+            try (InputStream source = FirstJoinPlus.getInstance().getResource(resourcePath)) {
+                if (source == null) {
+                    return;
+                }
 
-            if (!outDir.exists()) {
-                outDir.mkdirs();
-            }
-
-            try (InputStream source = in) {
-                if (!outFile.exists()) {
-                    try (OutputStream out = new FileOutputStream(outFile)) {
-                        byte[] buf = new byte[1024];
-                        int len;
-                        while ((len = source.read(buf)) > 0) {
-                            out.write(buf, 0, len);
-                        }
+                if (!Files.exists(outFile)) {
+                    Path outDir = outFile.toAbsolutePath().getParent();
+                    if (outDir != null) {
+                        Files.createDirectories(outDir);
                     }
+                    Files.copy(source, outFile);
                 }
             } catch (IOException ex) {
                 FirstJoinPlus.getInstance().getLogger().log(Level.WARNING, "Could not copy default resource: " + resourcePath, ex);
