@@ -1,6 +1,7 @@
 name: ${plugin.name}
 main: ${plugin.groupID}.FirstJoinPlus
 version: ${plugin.version}
+api-version: '1.13'
 description: ${project.description} forked from FirstJoinPlus
 author: SapphireLamp
 dev-url: https://github.com/SapphireLamp/FirstJoinKit/
