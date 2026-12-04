@@ -48,6 +48,24 @@ public class FirstJoinPlus extends JavaPlugin {
 
     }
 
+    @Override
+    public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
+        if (args.length == 1) {
+            List<String> completions = new ArrayList<>();
+            if ("reload".startsWith(args[0].toLowerCase())) {
+                completions.add("reload");
+            }
+            if ("setspawn".startsWith(args[0].toLowerCase())) {
+                completions.add("setspawn");
+            }
+            if ("debug".startsWith(args[0].toLowerCase())) {
+                completions.add("debug");
+            }
+            return completions;
+        }
+        return null;
+    }
+
     public void onDisable() {
         getServer().getScheduler().cancelTasks(this);
         reloadConfig();
