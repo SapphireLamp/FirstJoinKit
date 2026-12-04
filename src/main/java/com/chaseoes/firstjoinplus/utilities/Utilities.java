@@ -177,7 +177,7 @@ public class Utilities {
     }
 
     public static String formatCommandResponse(String string) {
-        return ChatColor.YELLOW + "[FJP] " + ChatColor.GRAY + string;
+        return ChatColor.YELLOW + "[FJK] " + ChatColor.GRAY + string;
     }
 
     public static String getNoPermissionMessage() {
