@@ -48,6 +48,24 @@ public class FirstJoinPlus extends JavaPlugin {
 
     }
 
+    @Override
+    public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
+        if (args.length == 1) {
+            List<String> completions = new ArrayList<>();
+            if ("reload".startsWith(args[0].toLowerCase())) {
+                completions.add("reload");
+            }
+            if ("setspawn".startsWith(args[0].toLowerCase())) {
+                completions.add("setspawn");
+            }
+            if ("debug".startsWith(args[0].toLowerCase())) {
+                completions.add("debug");
+            }
+            return completions;
+        }
+        return null;
+    }
+
     public void onDisable() {
         getServer().getScheduler().cancelTasks(this);
         reloadConfig();
@@ -56,27 +74,27 @@ public class FirstJoinPlus extends JavaPlugin {
 
     public boolean onCommand(CommandSender cs, Command cmnd, String string, String[] strings) {
         if (strings.length == 0) {
-            cs.sendMessage(ChatColor.YELLOW + "[FirstJoinPlus] " + ChatColor.GRAY + "Version " + ChatColor.AQUA + getDescription().getVersion() + ChatColor.GRAY + " by " + getDescription().getAuthors().get(0) + ".");
-            cs.sendMessage(Utilities.formatCommandResponse("http://dev.bukkit.org/bukkit-plugins/firstjoinplus/"));
+            cs.sendMessage(ChatColor.YELLOW + "[FirstJoinKit] " + ChatColor.GRAY + "Version " + ChatColor.AQUA + getDescription().getVersion() + ChatColor.GRAY + " by " + getDescription().getAuthors().get(0) + ".");
+            cs.sendMessage(Utilities.formatCommandResponse("https://github.com/SapphireLamp/FirstJoinKit/"));
             return true;
         }
 
         if (strings.length != 1) {
-            cs.sendMessage(Utilities.formatCommandResponse("Usage: /firstjoinplus <reload|setspawn|debug>"));
+            cs.sendMessage(Utilities.formatCommandResponse("Usage: /firstjoinkit <reload|setspawn|debug>"));
             return true;
         }
 
         if (strings[0].equalsIgnoreCase("help")) {
             cs.sendMessage(Utilities.formatCommandResponse("Available Commands:"));
-            cs.sendMessage(Utilities.formatCommandResponse(ChatColor.AQUA + "/fjp" + ChatColor.GRAY + ": General plugin information."));
-            cs.sendMessage(Utilities.formatCommandResponse(ChatColor.AQUA + "/fjp reload" + ChatColor.GRAY + ": Reloads the configuration."));
-            cs.sendMessage(Utilities.formatCommandResponse(ChatColor.AQUA + "/fjp setspawn" + ChatColor.GRAY + ": Sets the first-join spawnpoint."));
-            cs.sendMessage(Utilities.formatCommandResponse(ChatColor.AQUA + "/fjp debug" + ChatColor.GRAY + ": Become a new player!"));
+            cs.sendMessage(Utilities.formatCommandResponse(ChatColor.AQUA + "/fjk" + ChatColor.GRAY + ": General plugin information."));
+            cs.sendMessage(Utilities.formatCommandResponse(ChatColor.AQUA + "/fjk reload" + ChatColor.GRAY + ": Reloads the configuration."));
+            cs.sendMessage(Utilities.formatCommandResponse(ChatColor.AQUA + "/fjk setspawn" + ChatColor.GRAY + ": Sets the first-join spawnpoint."));
+            cs.sendMessage(Utilities.formatCommandResponse(ChatColor.AQUA + "/fjk debug" + ChatColor.GRAY + ": Become a new player!"));
             return true;
         }
 
         if (strings[0].equalsIgnoreCase("reload")) {
-            if (cs.hasPermission("firstjoinplus.reload")) {
+            if (cs.hasPermission("firstjoinkit.reload")) {
                 reloadConfig();
                 saveConfig();
                 Utilities.copyDefaultFiles();
@@ -94,7 +112,7 @@ public class FirstJoinPlus extends JavaPlugin {
 
         Player player = (Player) cs;
         if (strings[0].equalsIgnoreCase("setspawn")) {
-            if (cs.hasPermission("firstjoinplus.setspawn")) {
+            if (cs.hasPermission("firstjoinkit.setspawn")) {
                 getConfig().set("on-first-join.teleport.enabled", true);
                 getConfig().set("on-first-join.teleport.x", player.getLocation().getBlockX());
                 getConfig().set("on-first-join.teleport.y", player.getLocation().getBlockY());
@@ -112,7 +130,7 @@ public class FirstJoinPlus extends JavaPlugin {
         }
 
         if (strings[0].equalsIgnoreCase("debug")) {
-            if (cs.hasPermission("firstjoinplus.debug")) {
+            if (cs.hasPermission("firstjoinkit.debug")) {
                 Utilities.debugPlayer(player, true);
             } else {
                 cs.sendMessage(Utilities.getNoPermissionMessage());
@@ -120,7 +138,7 @@ public class FirstJoinPlus extends JavaPlugin {
             return true;
         }
 
-        cs.sendMessage(Utilities.formatCommandResponse("Unknown command. Type " + ChatColor.AQUA + "/fjp help" + ChatColor.GRAY + " for help."));
+        cs.sendMessage(Utilities.formatCommandResponse("Unknown command. Type " + ChatColor.AQUA + "/fjk help" + ChatColor.GRAY + " for help."));
         return true;
     }
 

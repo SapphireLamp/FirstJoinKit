@@ -1,5 +1,12 @@
 FirstJoinKit
 https://github.com/SapphireLamp/FirstJoinKit/
+v3.0.1
+Updated the Spigot API dependency to 26.1 and modernized sound and potion-effect lookups.
+Added command tab completion.
+Updated command branding and permission nodes to FirstJoinKit.
+Handled empty online-player lists when replacing random-player variables.
+Improved resource-file handling and player state reset behavior.
+
 v3.0.0
 First pull request.
 Remove support for GeoIPTools (use the variables %player_city% and %player_country%).

@@ -1,15 +1,16 @@
 name: ${plugin.name}
-main: ${plugin.groupID}.${plugin.name.lower}.${plugin.name}
+main: ${plugin.groupID}.FirstJoinPlus
 version: ${plugin.version}
-description: ${project.description}
-author: chaseoes
-dev-url: http://dev.bukkit.org/server-mods/${plugin.name.lower}/
-website: http://dev.bukkit.org/server-mods/${plugin.name.lower}/
-softdepend: [GeoIPTools]
+api-version: '1.13'
+description: ${project.description} forked from FirstJoinPlus
+author: SapphireLamp
+dev-url: https://github.com/SapphireLamp/FirstJoinKit/
+website: https://github.com/SapphireLamp/FirstJoinKit/
+softdepend: []
 commands:
   ${plugin.name.lower}:
     description: ${plugin.name} command(s).
-    aliases: fjp
+    aliases: fjk
     usage: /${plugin.name.lower} [reload|setspawn|debug]
 permissions:
   ${plugin.name.lower}.reload:

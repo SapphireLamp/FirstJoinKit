@@ -12,7 +12,7 @@
 	<url>${plugin.url}</url>
 
 	<properties>
-		<plugin.version>3.0.0</plugin.version>
+		<plugin.version>3.0.1</plugin.version>
 		<plugin.name>FirstJoinKit</plugin.name>
 		<plugin.name.lower>firstjoinkit</plugin.name.lower>
 
@@ -47,9 +47,9 @@
 
 	<dependencies>
 		<dependency>
-			<groupId>org.bukkit</groupId>
-			<artifactId>bukkit</artifactId>
-			<version>1.10.2-R0.1-SNAPSHOT</version>
+			<groupId>org.spigotmc</groupId>
+			<artifactId>spigot-api</artifactId>
+			<version>26.1-R0.1-SNAPSHOT</version>
 		</dependency>
 	</dependencies>
 </project>
