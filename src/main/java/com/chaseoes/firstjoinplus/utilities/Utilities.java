@@ -189,10 +189,7 @@ public class Utilities {
         FirstJoinPlus.getInstance().getConfig().options().copyDefaults(true);
         FirstJoinPlus.getInstance().saveConfig();
 
-        String[] files = new String[] { };
-        if (FirstJoinPlus.getInstance().getConfig().getBoolean("on-first-join.give-written-books.enabled")) {
-            files = new String[] { "rules.txt" };
-        }
+        String[] files = new String[] { "rules.txt" };
 
         for (String resourcePath : files) {
             if (resourcePath == null || resourcePath.equals("")) {

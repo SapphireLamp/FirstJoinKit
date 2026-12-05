@@ -1,5 +1,10 @@
 FirstJoinKit
 https://github.com/SapphireLamp/FirstJoinKit/
+v3.0.2
+Added the '/firstjoinkit books' command to give yourself the configured written books (requires the firstjoinkit.books permission).
+Added tab completion for the 'books' command.
+Ensure the default rules.txt file is copied even when giving written books on first join is disabled.
+
 v3.0.1
 Updated the Spigot API dependency to 26.1 and modernized sound and potion-effect lookups.
 Added command tab completion.
