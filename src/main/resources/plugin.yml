@@ -11,11 +11,13 @@ commands:
   ${plugin.name.lower}:
     description: ${plugin.name} command(s).
     aliases: fjk
-    usage: /${plugin.name.lower} [reload|setspawn|debug]
+    usage: /${plugin.name.lower} [reload|setspawn|books|debug]
 permissions:
   ${plugin.name.lower}.reload:
     description: Permission to use the /${plugin.name.lower} reload command.
   ${plugin.name.lower}.setspawn:
     description: Permission to use the /${plugin.name.lower} setspawn command.
+  ${plugin.name.lower}.books:
+    description: Permission to use the /${plugin.name.lower} books command.
   ${plugin.name.lower}.debug:
     description: Permission to use the /${plugin.name.lower} debug command.

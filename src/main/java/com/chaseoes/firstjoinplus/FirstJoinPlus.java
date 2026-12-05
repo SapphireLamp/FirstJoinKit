@@ -9,6 +9,7 @@ import org.bukkit.ChatColor;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -61,6 +62,9 @@ public class FirstJoinPlus extends JavaPlugin {
             if ("debug".startsWith(args[0].toLowerCase())) {
                 completions.add("debug");
             }
+            if ("books".startsWith(args[0].toLowerCase())) {
+                completions.add("books");
+            }
             return completions;
         }
         return null;
@@ -80,7 +84,7 @@ public class FirstJoinPlus extends JavaPlugin {
         }
 
         if (strings.length != 1) {
-            cs.sendMessage(Utilities.formatCommandResponse("Usage: /firstjoinkit <reload|setspawn|debug>"));
+            cs.sendMessage(Utilities.formatCommandResponse("Usage: /firstjoinkit <reload|setspawn|books|debug>"));
             return true;
         }
 
@@ -89,6 +93,7 @@ public class FirstJoinPlus extends JavaPlugin {
             cs.sendMessage(Utilities.formatCommandResponse(ChatColor.AQUA + "/fjk" + ChatColor.GRAY + ": General plugin information."));
             cs.sendMessage(Utilities.formatCommandResponse(ChatColor.AQUA + "/fjk reload" + ChatColor.GRAY + ": Reloads the configuration."));
             cs.sendMessage(Utilities.formatCommandResponse(ChatColor.AQUA + "/fjk setspawn" + ChatColor.GRAY + ": Sets the first-join spawnpoint."));
+            cs.sendMessage(Utilities.formatCommandResponse(ChatColor.AQUA + "/fjk books" + ChatColor.GRAY + ": Gives you the configured written books."));
             cs.sendMessage(Utilities.formatCommandResponse(ChatColor.AQUA + "/fjk debug" + ChatColor.GRAY + ": Become a new player!"));
             return true;
         }
@@ -111,6 +116,19 @@ public class FirstJoinPlus extends JavaPlugin {
         }
 
         Player player = (Player) cs;
+        if (strings[0].equalsIgnoreCase("books")) {
+            if (cs.hasPermission("firstjoinkit.books")) {
+                List<ItemStack> books = Utilities.getWrittenBooks(player);
+                for (ItemStack book : books) {
+                    player.getInventory().addItem(book);
+                }
+                cs.sendMessage(Utilities.formatCommandResponse("Given " + books.size() + " written book(s)."));
+            } else {
+                cs.sendMessage(Utilities.getNoPermissionMessage());
+            }
+            return true;
+        }
+
         if (strings[0].equalsIgnoreCase("setspawn")) {
             if (cs.hasPermission("firstjoinkit.setspawn")) {
                 getConfig().set("on-first-join.teleport.enabled", true);
