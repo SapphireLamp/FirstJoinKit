@@ -12,7 +12,7 @@
 	<url>${plugin.url}</url>
 
 	<properties>
-		<plugin.version>3.0.1</plugin.version>
+		<plugin.version>3.0.2</plugin.version>
 		<plugin.name>FirstJoinKit</plugin.name>
 		<plugin.name.lower>firstjoinkit</plugin.name.lower>
 
