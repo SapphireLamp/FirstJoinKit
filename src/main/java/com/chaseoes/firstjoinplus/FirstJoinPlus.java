@@ -109,7 +109,7 @@ public class FirstJoinPlus extends JavaPlugin {
     public boolean onCommand(CommandSender cs, Command cmnd, String string, String[] strings) {
         if (strings.length == 0) {
             cs.sendMessage(ChatColor.YELLOW + "[FirstJoinKit] " + ChatColor.GRAY + "Version " + ChatColor.AQUA + getDescription().getVersion() + ChatColor.GRAY + " by " + getDescription().getAuthors().get(0) + ".");
-            cs.sendMessage(Utilities.formatCommandResponse("https://github.com/SapphireLamp/FirstJoinKit/"));
+            cs.sendMessage(Utilities.formatCommandResponse("https://github.com/SapphireLamp/FirstJoinKit"));
             return true;
         }
 
