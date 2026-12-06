@@ -5,57 +5,26 @@
     <modelVersion>4.0.0</modelVersion>
 
 	<name>${plugin.name}</name>
-	<version>3.0.3</version>
+	<version>3.0.4</version>
 	<description>${plugin.name} by ${plugin.author}.</description>
 	<groupId>com.chaseoes.firstjoinplus</groupId>
 	<artifactId>FirstJoinKit</artifactId>
 	<url>${plugin.url}</url>
 
 	<properties>
-		<plugin.version>3.0.3</plugin.version>
+		<plugin.version>3.0.4</plugin.version>
 		<plugin.name>FirstJoinKit</plugin.name>
 		<plugin.name.lower>firstjoinkit</plugin.name.lower>
 
-		<plugin.author>chaseoes</plugin.author>
+		<plugin.author>SapphireLamp</plugin.author>
 		<plugin.groupID>com.chaseoes.firstjoinplus</plugin.groupID>
-		<plugin.url>http://chaseoes.com</plugin.url>
+		<plugin.url>https://github.com/SapphireLamp/FirstJoinKit</plugin.url>
 
 		<maven.compiler.release>25</maven.compiler.release>
 	</properties>
 
 	<build>
 		<finalName>${project.name}-${plugin.version}</finalName>
-		<pluginManagement>
-			<plugins>
-				<plugin>
-					<groupId>org.eclipse.m2e</groupId>
-					<artifactId>lifecycle-mapping</artifactId>
-					<version>1.0.0</version>
-					<configuration>
-						<lifecycleMappingMetadata>
-							<pluginExecutions>
-								<pluginExecution>
-									<pluginExecutionFilter>
-										<groupId>org.apache.maven.plugins</groupId>
-										<artifactId>maven-jar-plugin</artifactId>
-										<versionRange>[3.4.2,)</versionRange>
-										<goals>
-											<goal>jar</goal>
-										</goals>
-									</pluginExecutionFilter>
-									<action>
-										<execute>
-											<runOnIncremental>true</runOnIncremental>
-											<runOnConfiguration>true</runOnConfiguration>
-										</execute>
-									</action>
-								</pluginExecution>
-							</pluginExecutions>
-						</lifecycleMappingMetadata>
-					</configuration>
-				</plugin>
-			</plugins>
-		</pluginManagement>
 		<plugins>
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
@@ -82,6 +51,7 @@
 				<version>3.4.2</version>
 				<executions>
 					<execution>
+						<?m2e execute onConfiguration,onIncremental?>
 						<id>prepare-mockbukkit-plugin</id>
 						<phase>process-test-classes</phase>
 						<goals>

@@ -12,12 +12,26 @@ commands:
     description: ${plugin.name} command(s).
     aliases: fjk
     usage: /${plugin.name.lower} [reload|setspawn|books|debug]
+    permission: ${plugin.name.lower}
+    permission-message: You do not have permission to use this command.
 permissions:
+  ${plugin.name.lower}:
+    description: Permission to use the /${plugin.name.lower} command.
+    default: op
+    children:
+      ${plugin.name.lower}.reload: true
+      ${plugin.name.lower}.setspawn: true
+      ${plugin.name.lower}.books: true
+      ${plugin.name.lower}.debug: true
   ${plugin.name.lower}.reload:
     description: Permission to use the /${plugin.name.lower} reload command.
+    default: op
   ${plugin.name.lower}.setspawn:
     description: Permission to use the /${plugin.name.lower} setspawn command.
+    default: op
   ${plugin.name.lower}.books:
     description: Permission to use the /${plugin.name.lower} books command.
+    default: op
   ${plugin.name.lower}.debug:
     description: Permission to use the /${plugin.name.lower} debug command.
+    default: op
