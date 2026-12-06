@@ -1,6 +1,14 @@
 FirstJoinKit
 https://github.com/SapphireLamp/FirstJoinKit
 
+v3.0.4
+Tab completion now only shows subcommands that the player has permission to use.
+Added command permission checks and default OP permissions for all FirstJoinKit subcommands.
+Added tests for command permissions and permission-aware tab completion.
+Updated plugin author and repository URL information.
+Updated Maven Eclipse lifecycle configuration for the test plugin JAR.
+Fixed repository links in command responses and documentation.
+
 v3.0.3
 Minecraft 26.1+ (Java 25+; Maven build; Spigot/Bukkit API, also compatible with Paper).
 Improved first-join handling and configuration validation.
