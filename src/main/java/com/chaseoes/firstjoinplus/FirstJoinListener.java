@@ -71,7 +71,7 @@ public class FirstJoinListener implements Listener {
                             FirstJoinPlus.getInstance().getLogger().warning("The permission for the first-join sound is missing.");
                         } else {
                             for (Player p : FirstJoinPlus.getInstance().getServer().getOnlinePlayers()) {
-                                if (p.hasPermission(permission)) {
+                                if (p!= null && p.hasPermission(permission)) {
                                     p.playSound(p.getLocation(), sound, 1, 1);
                                 }
                             }
