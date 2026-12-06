@@ -16,6 +16,20 @@ import org.junit.jupiter.api.Test;
 class FirstJoinCommandTest extends MockBukkitTest {
 
     @Test
+    void commandRequiresDefaultOpPermission() {
+        PluginCommand command = plugin.getCommand("firstjoinkit");
+        assertNotNull(command);
+        assertEquals("firstjoinkit", command.getPermission());
+
+        Player visitor = server.addPlayer("Visitor");
+        Player admin = server.addPlayer("Admin");
+        admin.setOp(true);
+
+        assertFalse(command.testPermissionSilent(visitor));
+        assertTrue(command.testPermissionSilent(admin));
+    }
+
+    @Test
     void tabCompletionOnlyShowsCommandsWithPermission() throws Exception {
         Player player = server.addPlayer("Visitor");
         PluginCommand command = plugin.getCommand("firstjoinkit");
