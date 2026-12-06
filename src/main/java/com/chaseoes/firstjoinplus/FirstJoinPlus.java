@@ -80,16 +80,17 @@ public class FirstJoinPlus extends JavaPlugin {
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
         if (args.length == 1) {
             List<String> completions = new ArrayList<>();
-            if ("reload".startsWith(args[0].toLowerCase())) {
+            String argument = args[0].toLowerCase();
+            if ("reload".startsWith(argument) && sender.hasPermission("firstjoinkit.reload")) {
                 completions.add("reload");
             }
-            if ("setspawn".startsWith(args[0].toLowerCase())) {
+            if ("setspawn".startsWith(argument) && sender.hasPermission("firstjoinkit.setspawn")) {
                 completions.add("setspawn");
             }
-            if ("debug".startsWith(args[0].toLowerCase())) {
+            if ("debug".startsWith(argument) && sender.hasPermission("firstjoinkit.debug")) {
                 completions.add("debug");
             }
-            if ("books".startsWith(args[0].toLowerCase())) {
+            if ("books".startsWith(argument) && sender.hasPermission("firstjoinkit.books")) {
                 completions.add("books");
             }
             return completions;
