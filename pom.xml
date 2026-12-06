@@ -5,14 +5,14 @@
     <modelVersion>4.0.0</modelVersion>
 
 	<name>${plugin.name}</name>
-	<version>${plugin.version}</version>
+	<version>3.0.3</version>
 	<description>${plugin.name} by ${plugin.author}.</description>
-	<groupId>${plugin.groupID}</groupId>
-	<artifactId>${plugin.name}</artifactId>
+	<groupId>com.chaseoes.firstjoinplus</groupId>
+	<artifactId>FirstJoinKit</artifactId>
 	<url>${plugin.url}</url>
 
 	<properties>
-		<plugin.version>3.0.2</plugin.version>
+		<plugin.version>3.0.3</plugin.version>
 		<plugin.name>FirstJoinKit</plugin.name>
 		<plugin.name.lower>firstjoinkit</plugin.name.lower>
 
