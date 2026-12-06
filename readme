@@ -1,5 +1,15 @@
 FirstJoinKit
 https://github.com/SapphireLamp/FirstJoinKit/
+
+v3.0.3
+Minecraft 26.1+ (Java 25+; Maven build; Spigot/Bukkit API, also compatible with Paper).
+Improved first-join handling and configuration validation.
+Added validation for configured sounds and potion effects, with warnings for missing or invalid values.
+Added Maven test configuration and MockBukkit/JUnit test coverage.
+Fixed first-join actions to continue safely when the configured teleport world or location is unavailable.
+Fixed sound-listener permission handling when the configured permission is missing or null.
+Tracked PvP and god-mode state by player UUID instead of player name.
+
 v3.0.2
 Added the '/firstjoinkit books' command to give yourself the configured written books (requires the firstjoinkit.books permission).
 Added tab completion for the 'books' command.

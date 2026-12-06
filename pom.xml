@@ -5,14 +5,14 @@
     <modelVersion>4.0.0</modelVersion>
 
 	<name>${plugin.name}</name>
-	<version>${plugin.version}</version>
+	<version>3.0.3</version>
 	<description>${plugin.name} by ${plugin.author}.</description>
-	<groupId>${plugin.groupID}</groupId>
-	<artifactId>${plugin.name}</artifactId>
+	<groupId>com.chaseoes.firstjoinplus</groupId>
+	<artifactId>FirstJoinKit</artifactId>
 	<url>${plugin.url}</url>
 
 	<properties>
-		<plugin.version>3.0.2</plugin.version>
+		<plugin.version>3.0.3</plugin.version>
 		<plugin.name>FirstJoinKit</plugin.name>
 		<plugin.name.lower>firstjoinkit</plugin.name.lower>
 
@@ -20,12 +20,80 @@
 		<plugin.groupID>com.chaseoes.firstjoinplus</plugin.groupID>
 		<plugin.url>http://chaseoes.com</plugin.url>
 
-		<maven.compiler.source>25</maven.compiler.source>
-        <maven.compiler.target>25</maven.compiler.target>
+		<maven.compiler.release>25</maven.compiler.release>
 	</properties>
 
 	<build>
 		<finalName>${project.name}-${plugin.version}</finalName>
+		<pluginManagement>
+			<plugins>
+				<plugin>
+					<groupId>org.eclipse.m2e</groupId>
+					<artifactId>lifecycle-mapping</artifactId>
+					<version>1.0.0</version>
+					<configuration>
+						<lifecycleMappingMetadata>
+							<pluginExecutions>
+								<pluginExecution>
+									<pluginExecutionFilter>
+										<groupId>org.apache.maven.plugins</groupId>
+										<artifactId>maven-jar-plugin</artifactId>
+										<versionRange>[3.4.2,)</versionRange>
+										<goals>
+											<goal>jar</goal>
+										</goals>
+									</pluginExecutionFilter>
+									<action>
+										<execute>
+											<runOnIncremental>true</runOnIncremental>
+											<runOnConfiguration>true</runOnConfiguration>
+										</execute>
+									</action>
+								</pluginExecution>
+							</pluginExecutions>
+						</lifecycleMappingMetadata>
+					</configuration>
+				</plugin>
+			</plugins>
+		</pluginManagement>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<version>3.16.0</version>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-surefire-plugin</artifactId>
+				<version>3.5.3</version>
+				<configuration>
+					<classesDirectory>${project.build.directory}</classesDirectory>
+					<systemPropertyVariables>
+						<firstjoinkit.test-plugin>${project.build.directory}/${project.build.finalName}-test-plugin.jar</firstjoinkit.test-plugin>
+					</systemPropertyVariables>
+					<classpathDependencyExcludes>
+						<classpathDependencyExclude>org.spigotmc:spigot-api</classpathDependencyExclude>
+					</classpathDependencyExcludes>
+				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-jar-plugin</artifactId>
+				<version>3.4.2</version>
+				<executions>
+					<execution>
+						<id>prepare-mockbukkit-plugin</id>
+						<phase>process-test-classes</phase>
+						<goals>
+							<goal>jar</goal>
+						</goals>
+						<configuration>
+							<classifier>test-plugin</classifier>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
 		<resources>
 			<resource>
 				<targetPath>.</targetPath>
@@ -43,6 +111,10 @@
 			<id>bukkit-repo</id>
 			<url>https://hub.spigotmc.org/nexus/content/groups/public/</url>
 		</repository>
+		<repository>
+			<id>papermc-repo</id>
+			<url>https://repo.papermc.io/repository/maven-public/</url>
+		</repository>
 	</repositories>
 
 	<dependencies>
@@ -50,6 +122,24 @@
 			<groupId>org.spigotmc</groupId>
 			<artifactId>spigot-api</artifactId>
 			<version>26.1-R0.1-SNAPSHOT</version>
+		</dependency>
+		<dependency>
+			<groupId>org.junit.jupiter</groupId>
+			<artifactId>junit-jupiter</artifactId>
+			<version>6.1.2</version>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.mockbukkit.mockbukkit</groupId>
+			<artifactId>mockbukkit-v26.1.2</artifactId>
+			<version>4.115.0</version>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>io.papermc.paper</groupId>
+			<artifactId>paper-api</artifactId>
+			<version>26.1.2.build.74-stable</version>
+			<scope>test</scope>
 		</dependency>
 	</dependencies>
 </project>

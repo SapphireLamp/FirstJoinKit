@@ -2,7 +2,10 @@ package com.chaseoes.firstjoinplus;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
+import java.util.UUID;
 import java.util.logging.Level;
 
 import org.bukkit.ChatColor;
@@ -21,11 +24,35 @@ public class FirstJoinPlus extends JavaPlugin {
     private static FirstJoinPlus instance;
     public String smile = "Girls with the prettiest smiles, have the saddest stories.";
 
-    public List<String> noPVP = new ArrayList<String>();
-    public List<String> godMode = new ArrayList<String>();
+    private final Set<UUID> pvpDisabledPlayers = new HashSet<>();
+    private final Set<UUID> godModePlayers = new HashSet<>();
 
     public static FirstJoinPlus getInstance() {
         return instance;
+    }
+
+    public boolean isPvpDisabled(UUID playerId) {
+        return pvpDisabledPlayers.contains(playerId);
+    }
+
+    public void setPvpDisabled(UUID playerId, boolean disabled) {
+        if (disabled) {
+            pvpDisabledPlayers.add(playerId);
+        } else {
+            pvpDisabledPlayers.remove(playerId);
+        }
+    }
+
+    public boolean isInGodMode(UUID playerId) {
+        return godModePlayers.contains(playerId);
+    }
+
+    public void setGodMode(UUID playerId, boolean enabled) {
+        if (enabled) {
+            godModePlayers.add(playerId);
+        } else {
+            godModePlayers.remove(playerId);
+        }
     }
 
     public void onEnable() {
@@ -72,6 +99,8 @@ public class FirstJoinPlus extends JavaPlugin {
 
     public void onDisable() {
         getServer().getScheduler().cancelTasks(this);
+        pvpDisabledPlayers.clear();
+        godModePlayers.clear();
         reloadConfig();
         saveConfig();
     }
