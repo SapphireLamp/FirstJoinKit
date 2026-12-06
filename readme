@@ -1,5 +1,8 @@
 FirstJoinKit
 https://github.com/SapphireLamp/FirstJoinKit/
+vX.X.X
+Minecraft 26.1+ (Java 25+; Maven build; Spigot/Bukkit API, also compatible with Paper).
+
 v3.0.2
 Added the '/firstjoinkit books' command to give yourself the configured written books (requires the firstjoinkit.books permission).
 Added tab completion for the 'books' command.

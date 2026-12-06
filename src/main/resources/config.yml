@@ -19,10 +19,10 @@ on-first-join:
   first-join-kit:
     enabled: true
     items:
-    - wood_sword
-    - wood_pickaxe
-    - wood_spade
-    - wood_axe
+    - wooden_sword
+    - wooden_pickaxe
+    - wooden_shovel
+    - wooden_axe
     - bread:5
   give-written-books:
     enabled: false

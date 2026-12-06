@@ -11,6 +11,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Random;
 import java.util.Set;
 import java.util.logging.Level;
@@ -40,7 +41,12 @@ public class Utilities {
     }
 
     public static Location getFirstJoinLocation() {
-        World world = FirstJoinPlus.getInstance().getServer().getWorld(FirstJoinPlus.getInstance().getConfig().getString("on-first-join.teleport.world"));
+        String worldName = FirstJoinPlus.getInstance().getConfig().getString("on-first-join.teleport.world");
+        World world = FirstJoinPlus.getInstance().getServer().getWorld(worldName);
+        if (world == null) {
+            FirstJoinPlus.getInstance().getLogger().warning("The configured first-join world could not be found: " + worldName);
+            return null;
+        }
         int x = FirstJoinPlus.getInstance().getConfig().getInt("on-first-join.teleport.x");
         int y = FirstJoinPlus.getInstance().getConfig().getInt("on-first-join.teleport.y");
         int z = FirstJoinPlus.getInstance().getConfig().getInt("on-first-join.teleport.z");
@@ -52,32 +58,56 @@ public class Utilities {
     public static List<ItemStack> getFirstJoinKit() {
         List<ItemStack> kit = new ArrayList<>();
         for (String s : FirstJoinPlus.getInstance().getConfig().getStringList("on-first-join.first-join-kit.items")) {
-            String[] item = s.split("\\:");
+            String itemName = s;
+            String amountText = null;
+            int amount = 1;
+            int separator = s.lastIndexOf(':');
+            if (separator >= 0) {
+                String suffix = s.substring(separator + 1);
+                boolean namespacedMaterial = s.indexOf(':') == separator
+                        && s.substring(0, separator).equalsIgnoreCase("minecraft");
+                if (suffix.chars().allMatch(Character::isDigit)) {
+                    itemName = s.substring(0, separator);
+                    amountText = suffix;
+                } else if (!namespacedMaterial) {
+                    FirstJoinPlus.getInstance().getLogger().log(Level.SEVERE, "Error encountered while attempting to give a new player the first join kit.");
+                    FirstJoinPlus.getInstance().getLogger().log(Level.SEVERE, "The item amount must be a number: " + suffix);
+                    continue;
+                }
+            }
 
-            Material mat = Material.getMaterial(item[0].toUpperCase());
+            itemName = normalizeLegacyMaterialName(itemName);
+            Material mat = Material.matchMaterial(itemName);
             if (mat == null) {
-                FirstJoinPlus.getInstance().getLogger().log(Level.SEVERE, "Error encountered while attempting to give a new player the first join kit. Unknown item name: " + item[0]);
+                FirstJoinPlus.getInstance().getLogger().log(Level.SEVERE, "Error encountered while attempting to give a new player the first join kit. Unknown item name: " + itemName);
                 FirstJoinPlus.getInstance().getLogger().log(Level.SEVERE, "Find and double check item names using this page:");
                 FirstJoinPlus.getInstance().getLogger().log(Level.SEVERE, "https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html");
             } else {
-                int amount = 1;
-                if (item.length > 1) {
-                    if (item[1] != null && !item[1].isEmpty() && item[1].chars().allMatch(Character::isDigit)) {
-                        amount = Integer.parseInt(item[1]);
-                    } else {
+                if (amountText != null) {
+                    try {
+                        amount = Integer.parseInt(amountText);
+                    } catch (NumberFormatException ex) {
                         amount = -1;
-                        FirstJoinPlus.getInstance().getLogger().log(Level.SEVERE, "Error encountered while attempting to give a new player the first join kit.");
-                        FirstJoinPlus.getInstance().getLogger().log(Level.SEVERE, "The item amount must be a number: " + item[1]);
                     }
                 }
 
-                if (amount != -1) {
+                if (amount > 0) {
                     ItemStack is = new ItemStack(mat, amount);
                     kit.add(is);
+                } else {
+                    FirstJoinPlus.getInstance().getLogger().log(Level.SEVERE, "The item amount must be a positive number: " + amountText);
                 }
             }
         }
         return kit;
+    }
+
+    private static String normalizeLegacyMaterialName(String itemName) {
+        String normalized = itemName.toLowerCase(Locale.ROOT);
+        if (normalized.startsWith("minecraft:")) {
+            normalized = normalized.substring("minecraft:".length());
+        }
+        return normalized;
     }
 
     public static List<ItemStack> getWrittenBooks(Player viewingPlayer) {

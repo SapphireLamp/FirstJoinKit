@@ -35,7 +35,7 @@ public class PlayerListeners implements Listener {
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onEntityDamage(EntityDamageEvent event) {
         if (event.getEntity() instanceof Player) {
-            if (FirstJoinPlus.getInstance().godMode.contains(((Player) event.getEntity()).getName())) {
+            if (FirstJoinPlus.getInstance().isInGodMode(((Player) event.getEntity()).getUniqueId())) {
                 event.setCancelled(true);
             }
         }
@@ -44,7 +44,8 @@ public class PlayerListeners implements Listener {
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onEntityDamageByEntity(EntityDamageByEntityEvent event) {
         if (event.getEntity() instanceof Player && event.getDamager() instanceof Player) {
-            if (FirstJoinPlus.getInstance().noPVP.contains(((Player) event.getEntity()).getName()) || FirstJoinPlus.getInstance().noPVP.contains(((Player) event.getDamager()).getName())) {
+            if (FirstJoinPlus.getInstance().isPvpDisabled(((Player) event.getEntity()).getUniqueId())
+                    || FirstJoinPlus.getInstance().isPvpDisabled(((Player) event.getDamager()).getUniqueId())) {
                 event.setCancelled(true);
             }
         }

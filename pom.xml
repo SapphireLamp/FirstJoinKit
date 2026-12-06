@@ -20,12 +20,18 @@
 		<plugin.groupID>com.chaseoes.firstjoinplus</plugin.groupID>
 		<plugin.url>http://chaseoes.com</plugin.url>
 
-		<maven.compiler.source>25</maven.compiler.source>
-        <maven.compiler.target>25</maven.compiler.target>
+		<maven.compiler.release>25</maven.compiler.release>
 	</properties>
 
 	<build>
 		<finalName>${project.name}-${plugin.version}</finalName>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<version>3.16.0</version>
+			</plugin>
+		</plugins>
 		<resources>
 			<resource>
 				<targetPath>.</targetPath>
